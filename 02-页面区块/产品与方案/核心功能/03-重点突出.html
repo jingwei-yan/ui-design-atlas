@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>核心功能 · 重点突出</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #15171c;
+        --accent: #3456ed;
+        --line: #e5e6ea;
+        --radius: 12px;
+        margin: 0px;
+        font:
+          clamp(13px, 1.85vw, 16px) / 1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          'PingFang SC',
+          sans-serif;
+        color: var(--ink);
+        background: white;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 1320px;
+        margin: auto;
+        padding: 0px 6.4%;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      section:focus {
+        outline: none;
+      }
+      section {
+        padding: clamp(24px, 5vw, 68px) 0px;
+        border-top: 1px solid var(--line);
+      }
+      section:first-child {
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+      }
+      h2,
+      h3,
+      p {
+        margin: 0px;
+        line-height: 1.28;
+      }
+
+      h2 {
+        font-size: clamp(21px, 3.4vw, 46px);
+        letter-spacing: -0.035em;
+        margin-bottom: 1em;
+      }
+      h3 {
+        font-size: 1.17em;
+      }
+      p {
+        color: rgb(94, 99, 110);
+        line-height: 1.75;
+        margin: 1.3em 0px;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+        gap: 1.4em;
+      }
+
+      article {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.4em;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9em;
+      }
+      article p {
+        margin: 0px;
+      }
+
+      .features.v2 article:first-child {
+        grid-column: 1 / -1;
+        background: color-mix(in srgb, var(--accent) 6%, white);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 0px 6%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before {
+          transition: none !important;
+          translate: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top" tabindex="-1">
+      <section id="features" class="features v2" tabindex="-1">
+        <h2>团队如何协作</h2>
+        <div class="cards">
+          <article>
+            <h3>01 收集</h3>
+            <p>把零散的反馈归到同一个项目。</p>
+          </article>
+          <article>
+            <h3>02 排序</h3>
+            <p>按影响范围筛选本周要解决的问题。</p>
+          </article>
+          <article>
+            <h3>03 交付</h3>
+            <p>用同一份清单核对上线结果。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>联系入口 · 起草邮件</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #15171c;
+        --accent: #3456ed;
+        --line: #e5e6ea;
+        --radius: 12px;
+        margin: 0px;
+        font:
+          clamp(13px, 1.85vw, 16px) / 1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          'PingFang SC',
+          sans-serif;
+        color: var(--ink);
+        background: white;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 1320px;
+        margin: auto;
+        padding: 0px 6.4%;
+      }
+
+      button,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        cursor: pointer;
+        padding: 0px;
+        text-align: left;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      section:focus {
+        outline: none;
+      }
+      section {
+        padding: clamp(24px, 5vw, 68px) 0px;
+        border-top: 1px solid var(--line);
+      }
+      section:first-child {
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+      }
+      h2,
+      p {
+        margin: 0px;
+        line-height: 1.28;
+      }
+
+      h2 {
+        font-size: clamp(21px, 3.4vw, 46px);
+        letter-spacing: -0.035em;
+        margin-bottom: 1em;
+      }
+
+      p {
+        color: rgb(94, 99, 110);
+        line-height: 1.75;
+        margin: 1.3em 0px;
+      }
+
+      .primary {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1em;
+      }
+
+      .primary {
+        display: inline-flex;
+        gap: 1.4em;
+        background: var(--ink);
+        color: white;
+        border-radius: 40px;
+        padding: 0.82em 1.55em;
+        font-size: 0.97em;
+        min-height: 40px;
+        font-weight: 540;
+        transition:
+          background 0.2s,
+          translate 0.28s ease-out;
+      }
+      .primary span {
+        font-size: 1.3em;
+        line-height: 1;
+      }
+      .primary:hover {
+        background: var(--accent);
+      }
+
+      textarea {
+        border: 1px solid rgb(153, 159, 175);
+        padding: 0.85em;
+        border-radius: var(--radius);
+        width: 100%;
+        min-width: 0px;
+      }
+
+      textarea {
+        min-height: 8em;
+        resize: vertical;
+        display: block;
+        margin-bottom: 1em;
+      }
+
+      .contact h2 {
+        margin: 0px;
+      }
+      .contact p {
+        margin: 1em 0px;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 0px 6%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before {
+          transition: none !important;
+          translate: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top" tabindex="-1">
+      <section id="contact" class="contact v2" tabindex="-1">
+        <h2>一起做点什么？</h2>
+        <p>hello@example.com</p>
+        <form id="message" data-mail="hello@example.com">
+          <textarea required maxlength="1000" aria-label="留言" placeholder="描述你的需求"></textarea
+          ><button class="primary">起草邮件 <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="receipt" role="status"></p>
+      </section>
+    </main>
+
+    <script>
+      const $ = (s, el = document) => el.querySelector(s)
+      const form = $('#message')
+      if (form)
+        form.onsubmit = (e) => {
+          e.preventDefault()
+          const message = $('textarea', form).value.trim()
+          if (!message) {
+            $('.receipt').textContent = '请先填写留言。'
+            $('textarea', form).focus()
+            return
+          }
+          $('.receipt').textContent = '请在邮件应用中确认并发送。'
+          location.href = 'mailto:' + form.dataset.mail + '?body=' + encodeURIComponent(message)
+        }
+    </script>
+  </body>
+</html>

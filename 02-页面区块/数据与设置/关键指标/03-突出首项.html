@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>关键指标 · 突出首项</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #15171c;
+        --accent: #3456ed;
+        --line: #e5e6ea;
+        --radius: 12px;
+        margin: 0px;
+        font:
+          clamp(13px, 1.85vw, 16px) / 1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          'PingFang SC',
+          sans-serif;
+        color: var(--ink);
+        background: white;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 1320px;
+        margin: auto;
+        padding: 0px 6.4%;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      section:focus {
+        outline: none;
+      }
+      section {
+        padding: clamp(24px, 5vw, 68px) 0px;
+        border-top: 1px solid var(--line);
+      }
+      section:first-child {
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+      }
+      h2 {
+        margin: 0px;
+        line-height: 1.28;
+      }
+
+      h2 {
+        font-size: clamp(21px, 3.4vw, 46px);
+        letter-spacing: -0.035em;
+        margin-bottom: 1em;
+      }
+
+      small {
+        color: rgb(101, 105, 120);
+        font-size: 0.9em;
+        font-weight: 400;
+      }
+      strong {
+        font-size: 1.8em;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+        gap: 1.4em;
+      }
+
+      article {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.4em;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9em;
+      }
+
+      .metrics.v2 article:first-child {
+        grid-column: 1 / -1;
+        background: color-mix(in srgb, var(--accent) 6%, white);
+      }
+      strong {
+        color: var(--accent);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 0px 6%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before {
+          transition: none !important;
+          translate: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top" tabindex="-1">
+      <section id="metrics" class="metrics v2" tabindex="-1">
+        <h2>本周概览</h2>
+        <div class="cards">
+          <article><small>新增项目</small><strong>128 个</strong><small>较上周 +12%</small></article>
+          <article><small>已交付</small><strong>86 个</strong><small>较上周 +6%</small></article>
+          <article><small>等待确认</small><strong>14 个</strong><small>较上周 −3%</small></article>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

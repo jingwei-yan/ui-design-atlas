@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>光线调节 · UI Atlas</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100svh;
+        display: grid;
+        place-items: center;
+        font:
+          clamp(14px, 3.1vw, 18px) / 1.5 system-ui,
+          'PingFang SC',
+          sans-serif;
+        background: #f2f4fa;
+        color: #172033;
+        padding: 12px;
+      }
+      button,
+      input {
+        font: inherit;
+        accent-color: #3854f5;
+      }
+      button {
+        background: #172033;
+        border: 0;
+        color: white;
+        padding: 0.7em 1.18em;
+        cursor: pointer;
+        border-radius: 12px;
+        font-weight: 560;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 3px solid #ef8e2c;
+        outline-offset: 4px;
+      }
+      button:active:not(:disabled) {
+        scale: 0.97;
+      }
+      button:hover:not(:disabled) {
+        filter: brightness(1.1);
+      }
+      h2,
+      p {
+        margin: 0;
+      }
+      h2 {
+        font-size: 1.25em;
+        letter-spacing: -0.025em;
+      }
+      main {
+        width: min(94%, 390px);
+        background: white;
+        padding: 1.45em;
+        border-radius: 22px;
+        box-shadow:
+          0 22px 65px #17203412,
+          0 2px 6px #17203406;
+      }
+      small {
+        color: #626b7e;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.6em;
+      }
+      output {
+        font-variant-numeric: tabular-nums;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        background: #201921;
+        color: #fff;
+      }
+      main {
+        background: #372d39;
+        --light: 0.68;
+      }
+      output {
+        color: #ffc571;
+      }
+      .lamp {
+        width: 114px;
+        height: 114px;
+        border-radius: 50%;
+        margin: 40px auto;
+        background: radial-gradient(circle at 30% 20%, #fffbd2, #ffc159 60%, #fc840f);
+        opacity: calc(0.12 + 0.88 * var(--light));
+        box-shadow:
+          0 0 65px 13px #ff961599,
+          inset -4px -6px 12px #b45218;
+      }
+      input {
+        width: 100%;
+        accent-color: #ffb85b;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="row"><b>工作灯</b><output>68%</output></div>
+      <div class="lamp" aria-hidden="true"></div>
+      <input type="range" value="68" aria-label="亮度" />
+    </main>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        all = (s) => Array.from(document.querySelectorAll(s))
+      ;(function () {
+        $('input').oninput = (e) => {
+          $('output').textContent = e.target.value + '%'
+          $('main').style.setProperty('--light', e.target.value / 100)
+        }
+      })()
+    </script>
+  </body>
+</html>

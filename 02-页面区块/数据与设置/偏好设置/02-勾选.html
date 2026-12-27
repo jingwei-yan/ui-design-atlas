@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>偏好设置 · 勾选</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #15171c;
+        --accent: #3456ed;
+        --line: #e5e6ea;
+        --radius: 12px;
+        margin: 0px;
+        font:
+          clamp(13px, 1.85vw, 16px) / 1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          'PingFang SC',
+          sans-serif;
+        color: var(--ink);
+        background: white;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 1320px;
+        margin: auto;
+        padding: 0px 6.4%;
+      }
+
+      input {
+        font: inherit;
+        color: inherit;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      section:focus {
+        outline: none;
+      }
+      section {
+        padding: clamp(24px, 5vw, 68px) 0px;
+        border-top: 1px solid var(--line);
+      }
+      section:first-child {
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+      }
+      h2,
+      p {
+        margin: 0px;
+        line-height: 1.28;
+      }
+
+      h2 {
+        font-size: clamp(21px, 3.4vw, 46px);
+        letter-spacing: -0.035em;
+        margin-bottom: 1em;
+      }
+
+      p {
+        color: rgb(94, 99, 110);
+        line-height: 1.75;
+        margin: 1.3em 0px;
+      }
+      small {
+        color: rgb(101, 105, 120);
+        font-size: 0.9em;
+        font-weight: 400;
+      }
+
+      .setting {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1em;
+      }
+
+      .setting {
+        border-top: 1px solid var(--line);
+        padding: 1.15em 0px;
+      }
+
+      .setting {
+        cursor: pointer;
+      }
+      .setting small {
+        display: block;
+      }
+      .setting input {
+        accent-color: var(--accent);
+        width: 21px;
+        height: 21px;
+        flex: 0 0 auto;
+        cursor: pointer;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 0px 6%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before {
+          transition: none !important;
+          translate: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top" tabindex="-1">
+      <section id="settings" class="settings v1" tabindex="-1">
+        <h2>通知偏好</h2>
+        <label class="setting"
+          ><span>项目更新<small>项目状态发生变化时提醒我。</small></span
+          ><input aria-label="项目更新" data-name="项目更新" type="checkbox" checked /></label
+        ><label class="setting"
+          ><span>每周摘要<small>每周一汇总上周交付。</small></span
+          ><input aria-label="每周摘要" data-name="每周摘要" type="checkbox"
+        /></label>
+        <p class="changed" role="status">更改仅本次预览有效。</p>
+      </section>
+    </main>
+
+    <script>
+      const $ = (s, el = document) => el.querySelector(s)
+      const all = (s, el = document) => Array.from(el.querySelectorAll(s))
+      for (const toggle of all('.setting input'))
+        toggle.onchange = () => {
+          $('.changed').textContent =
+            toggle.dataset.name + (toggle.checked ? '已开启' : '已关闭') + '，仅本次预览有效。'
+        }
+    </script>
+  </body>
+</html>

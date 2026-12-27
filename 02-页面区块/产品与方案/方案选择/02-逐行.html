@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>方案选择 · 逐行</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        --ink: #15171c;
+        --accent: #3456ed;
+        --line: #e5e6ea;
+        --radius: 12px;
+        margin: 0px;
+        font:
+          clamp(13px, 1.85vw, 16px) / 1.6 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          'PingFang SC',
+          sans-serif;
+        color: var(--ink);
+        background: white;
+        overflow-wrap: anywhere;
+      }
+      main {
+        max-width: 1320px;
+        margin: auto;
+        padding: 0px 6.4%;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        background: none;
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+        cursor: pointer;
+        padding: 0px;
+        text-align: left;
+      }
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 3px;
+      }
+      section:focus {
+        outline: none;
+      }
+      section {
+        padding: clamp(24px, 5vw, 68px) 0px;
+        border-top: 1px solid var(--line);
+      }
+      section:first-child {
+        border-width: medium;
+        border-style: none;
+        border-color: currentcolor;
+        border-image: none;
+      }
+      h2,
+      p {
+        margin: 0px;
+        line-height: 1.28;
+      }
+
+      h2 {
+        font-size: clamp(21px, 3.4vw, 46px);
+        letter-spacing: -0.035em;
+        margin-bottom: 1em;
+      }
+
+      p {
+        color: rgb(94, 99, 110);
+        line-height: 1.75;
+        margin: 1.3em 0px;
+      }
+      small {
+        color: rgb(101, 105, 120);
+        font-size: 0.9em;
+        font-weight: 400;
+      }
+      strong {
+        font-size: 1.8em;
+        letter-spacing: -0.04em;
+        line-height: 1.2;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+        gap: 1.4em;
+      }
+
+      .v1 .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .plan {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 1.4em;
+        display: flex;
+        flex-direction: column;
+        gap: 0.9em;
+      }
+
+      .v1 .plan {
+        flex-flow: wrap;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      strong {
+        color: var(--accent);
+      }
+      .plan[aria-pressed='true'] {
+        outline: 2px solid var(--accent);
+      }
+      .plan:hover {
+        border-color: var(--accent);
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 540px) {
+        main {
+          padding: 0px 6%;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before {
+          transition: none !important;
+          translate: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="top" tabindex="-1">
+      <section id="plans" class="plans v1" tabindex="-1">
+        <h2>选择计划</h2>
+        <div class="cards">
+          <button type="button" class="plan" aria-pressed="false" data-plan="个人版">
+            <b>个人版</b><strong>¥0 / 月</strong><small>1 个工作区，适合独立项目。</small></button
+          ><button type="button" class="plan" aria-pressed="false" data-plan="团队版">
+            <b>团队版</b><strong>¥59 / 月</strong><small>10 位协作者，支持版本管理。</small>
+          </button>
+        </div>
+        <p class="chosen" role="status">选择方案以预览，不会产生订单。</p>
+      </section>
+    </main>
+
+    <script>
+      const $ = (s, el = document) => el.querySelector(s)
+      const all = (s, el = document) => Array.from(el.querySelectorAll(s))
+      for (const option of all('.plan'))
+        option.onclick = () => {
+          for (const el of all('.plan')) el.setAttribute('aria-pressed', String(option === el))
+          $('.chosen').textContent = '已选择 ' + option.dataset.plan + '，仅预览，未下单。'
+        }
+    </script>
+  </body>
+</html>

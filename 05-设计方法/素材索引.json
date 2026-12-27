@@ -1,0 +1,576 @@
+[
+  {
+    "id": "page-portfolio",
+    "name": "个人作品集",
+    "category": "页面模板",
+    "subcategory": "",
+    "note": "01-页面模板/个人作品集/README.md",
+    "summary": "看完代表作后联系工作室",
+    "files": [
+      {
+        "name": "个人作品集",
+        "preview": "01-页面模板/个人作品集/个人作品集.webp",
+        "html": "01-页面模板/个人作品集/个人作品集.html"
+      }
+    ]
+  },
+  {
+    "id": "page-product",
+    "name": "产品落地页",
+    "category": "页面模板",
+    "subcategory": "",
+    "note": "01-页面模板/产品落地页/README.md",
+    "summary": "了解核心功能，选出合适的套餐",
+    "files": [
+      {
+        "name": "产品落地页",
+        "preview": "01-页面模板/产品落地页/产品落地页.webp",
+        "html": "01-页面模板/产品落地页/产品落地页.html"
+      }
+    ]
+  },
+  {
+    "id": "page-dashboard",
+    "name": "数据工作台",
+    "category": "页面模板",
+    "subcategory": "",
+    "note": "01-页面模板/数据工作台/README.md",
+    "summary": "查看交付概况，定位待确认项目",
+    "files": [
+      {
+        "name": "数据工作台",
+        "preview": "01-页面模板/数据工作台/数据工作台.webp",
+        "html": "01-页面模板/数据工作台/数据工作台.html"
+      }
+    ]
+  },
+  {
+    "id": "part-nav",
+    "name": "顶部导航",
+    "category": "页面区块",
+    "subcategory": "导航与首屏",
+    "note": "02-页面区块/导航与首屏/顶部导航/README.md",
+    "summary": "让人知道自己在哪，能去哪里。",
+    "files": [
+      {
+        "name": "横向",
+        "preview": "02-页面区块/导航与首屏/顶部导航/01-横向.webp",
+        "html": "02-页面区块/导航与首屏/顶部导航/01-横向.html"
+      },
+      {
+        "name": "胶囊",
+        "preview": "02-页面区块/导航与首屏/顶部导航/02-胶囊.webp",
+        "html": "02-页面区块/导航与首屏/顶部导航/02-胶囊.html"
+      },
+      {
+        "name": "索引",
+        "preview": "02-页面区块/导航与首屏/顶部导航/03-索引.webp",
+        "html": "02-页面区块/导航与首屏/顶部导航/03-索引.html"
+      }
+    ]
+  },
+  {
+    "id": "part-hero",
+    "name": "首屏介绍",
+    "category": "页面区块",
+    "subcategory": "导航与首屏",
+    "note": "02-页面区块/导航与首屏/首屏介绍/README.md",
+    "summary": "让访客用一句话判断这里是否适合自己。",
+    "files": [
+      {
+        "name": "图文分栏",
+        "preview": "02-页面区块/导航与首屏/首屏介绍/01-图文分栏.webp",
+        "html": "02-页面区块/导航与首屏/首屏介绍/01-图文分栏.html"
+      },
+      {
+        "name": "居中",
+        "preview": "02-页面区块/导航与首屏/首屏介绍/02-居中.webp",
+        "html": "02-页面区块/导航与首屏/首屏介绍/02-居中.html"
+      },
+      {
+        "name": "图像在左",
+        "preview": "02-页面区块/导航与首屏/首屏介绍/03-图像在左.webp",
+        "html": "02-页面区块/导航与首屏/首屏介绍/03-图像在左.html"
+      }
+    ]
+  },
+  {
+    "id": "part-works",
+    "name": "作品展示",
+    "category": "页面区块",
+    "subcategory": "作品与介绍",
+    "note": "02-页面区块/作品与介绍/作品展示/README.md",
+    "summary": "给访客足够的证据，判断作品是否匹配需求。",
+    "files": [
+      {
+        "name": "双列",
+        "preview": "02-页面区块/作品与介绍/作品展示/01-双列.webp",
+        "html": "02-页面区块/作品与介绍/作品展示/01-双列.html"
+      },
+      {
+        "name": "清单",
+        "preview": "02-页面区块/作品与介绍/作品展示/02-清单.webp",
+        "html": "02-页面区块/作品与介绍/作品展示/02-清单.html"
+      },
+      {
+        "name": "单列",
+        "preview": "02-页面区块/作品与介绍/作品展示/03-单列.webp",
+        "html": "02-页面区块/作品与介绍/作品展示/03-单列.html"
+      }
+    ]
+  },
+  {
+    "id": "part-about",
+    "name": "关于介绍",
+    "category": "页面区块",
+    "subcategory": "作品与介绍",
+    "note": "02-页面区块/作品与介绍/关于介绍/README.md",
+    "summary": "交代身份、边界和协作方式，减少猜测。",
+    "files": [
+      {
+        "name": "左右对照",
+        "preview": "02-页面区块/作品与介绍/关于介绍/01-左右对照.webp",
+        "html": "02-页面区块/作品与介绍/关于介绍/01-左右对照.html"
+      },
+      {
+        "name": "居中",
+        "preview": "02-页面区块/作品与介绍/关于介绍/02-居中.webp",
+        "html": "02-页面区块/作品与介绍/关于介绍/02-居中.html"
+      },
+      {
+        "name": "引言",
+        "preview": "02-页面区块/作品与介绍/关于介绍/03-引言.webp",
+        "html": "02-页面区块/作品与介绍/关于介绍/03-引言.html"
+      }
+    ]
+  },
+  {
+    "id": "part-features",
+    "name": "核心功能",
+    "category": "页面区块",
+    "subcategory": "产品与方案",
+    "note": "02-页面区块/产品与方案/核心功能/README.md",
+    "summary": "说明产品能替用户完成哪些具体工作。",
+    "files": [
+      {
+        "name": "并排",
+        "preview": "02-页面区块/产品与方案/核心功能/01-并排.webp",
+        "html": "02-页面区块/产品与方案/核心功能/01-并排.html"
+      },
+      {
+        "name": "分行",
+        "preview": "02-页面区块/产品与方案/核心功能/02-分行.webp",
+        "html": "02-页面区块/产品与方案/核心功能/02-分行.html"
+      },
+      {
+        "name": "重点突出",
+        "preview": "02-页面区块/产品与方案/核心功能/03-重点突出.webp",
+        "html": "02-页面区块/产品与方案/核心功能/03-重点突出.html"
+      }
+    ]
+  },
+  {
+    "id": "part-plans",
+    "name": "方案选择",
+    "category": "页面区块",
+    "subcategory": "产品与方案",
+    "note": "02-页面区块/产品与方案/方案选择/README.md",
+    "summary": "在做选择之前看清价格、差异和限制。",
+    "files": [
+      {
+        "name": "对比卡",
+        "preview": "02-页面区块/产品与方案/方案选择/01-对比卡.webp",
+        "html": "02-页面区块/产品与方案/方案选择/01-对比卡.html"
+      },
+      {
+        "name": "逐行",
+        "preview": "02-页面区块/产品与方案/方案选择/02-逐行.webp",
+        "html": "02-页面区块/产品与方案/方案选择/02-逐行.html"
+      },
+      {
+        "name": "重点突出",
+        "preview": "02-页面区块/产品与方案/方案选择/03-重点突出.webp",
+        "html": "02-页面区块/产品与方案/方案选择/03-重点突出.html"
+      }
+    ]
+  },
+  {
+    "id": "part-faq",
+    "name": "常见问题",
+    "category": "页面区块",
+    "subcategory": "产品与方案",
+    "note": "02-页面区块/产品与方案/常见问题/README.md",
+    "summary": "解除行动前最后一个具体疑问。",
+    "files": [
+      {
+        "name": "折叠",
+        "preview": "02-页面区块/产品与方案/常见问题/01-折叠.webp",
+        "html": "02-页面区块/产品与方案/常见问题/01-折叠.html"
+      },
+      {
+        "name": "首项展开",
+        "preview": "02-页面区块/产品与方案/常见问题/02-首项展开.webp",
+        "html": "02-页面区块/产品与方案/常见问题/02-首项展开.html"
+      },
+      {
+        "name": "全展开",
+        "preview": "02-页面区块/产品与方案/常见问题/03-全展开.webp",
+        "html": "02-页面区块/产品与方案/常见问题/03-全展开.html"
+      }
+    ]
+  },
+  {
+    "id": "part-metrics",
+    "name": "关键指标",
+    "category": "页面区块",
+    "subcategory": "数据与设置",
+    "note": "02-页面区块/数据与设置/关键指标/README.md",
+    "summary": "帮助读者发现变化并确定接下来查什么。",
+    "files": [
+      {
+        "name": "数字卡",
+        "preview": "02-页面区块/数据与设置/关键指标/01-数字卡.webp",
+        "html": "02-页面区块/数据与设置/关键指标/01-数字卡.html"
+      },
+      {
+        "name": "对齐列表",
+        "preview": "02-页面区块/数据与设置/关键指标/02-对齐列表.webp",
+        "html": "02-页面区块/数据与设置/关键指标/02-对齐列表.html"
+      },
+      {
+        "name": "突出首项",
+        "preview": "02-页面区块/数据与设置/关键指标/03-突出首项.webp",
+        "html": "02-页面区块/数据与设置/关键指标/03-突出首项.html"
+      }
+    ]
+  },
+  {
+    "id": "part-list",
+    "name": "搜索列表",
+    "category": "页面区块",
+    "subcategory": "数据与设置",
+    "note": "02-页面区块/数据与设置/搜索列表/README.md",
+    "summary": "从多条记录中定位目标，并处理找不到的情况。",
+    "files": [
+      {
+        "name": "紧凑",
+        "preview": "02-页面区块/数据与设置/搜索列表/01-紧凑.webp",
+        "html": "02-页面区块/数据与设置/搜索列表/01-紧凑.html"
+      },
+      {
+        "name": "卡片",
+        "preview": "02-页面区块/数据与设置/搜索列表/02-卡片.webp",
+        "html": "02-页面区块/数据与设置/搜索列表/02-卡片.html"
+      },
+      {
+        "name": "编号",
+        "preview": "02-页面区块/数据与设置/搜索列表/03-编号.webp",
+        "html": "02-页面区块/数据与设置/搜索列表/03-编号.html"
+      }
+    ]
+  },
+  {
+    "id": "part-settings",
+    "name": "偏好设置",
+    "category": "页面区块",
+    "subcategory": "数据与设置",
+    "note": "02-页面区块/数据与设置/偏好设置/README.md",
+    "summary": "让用户修改可逆的个人偏好。",
+    "files": [
+      {
+        "name": "开关",
+        "preview": "02-页面区块/数据与设置/偏好设置/01-开关.webp",
+        "html": "02-页面区块/数据与设置/偏好设置/01-开关.html"
+      },
+      {
+        "name": "勾选",
+        "preview": "02-页面区块/数据与设置/偏好设置/02-勾选.webp",
+        "html": "02-页面区块/数据与设置/偏好设置/02-勾选.html"
+      },
+      {
+        "name": "分组",
+        "preview": "02-页面区块/数据与设置/偏好设置/03-分组.webp",
+        "html": "02-页面区块/数据与设置/偏好设置/03-分组.html"
+      }
+    ]
+  },
+  {
+    "id": "part-contact",
+    "name": "联系入口",
+    "category": "页面区块",
+    "subcategory": "联系与沟通",
+    "note": "02-页面区块/联系与沟通/联系入口/README.md",
+    "summary": "让访客看清联系地址，自主决定是否发送。",
+    "files": [
+      {
+        "name": "邮件链接",
+        "preview": "02-页面区块/联系与沟通/联系入口/01-邮件链接.webp",
+        "html": "02-页面区块/联系与沟通/联系入口/01-邮件链接.html"
+      },
+      {
+        "name": "复制地址",
+        "preview": "02-页面区块/联系与沟通/联系入口/02-复制地址.webp",
+        "html": "02-页面区块/联系与沟通/联系入口/02-复制地址.html"
+      },
+      {
+        "name": "起草邮件",
+        "preview": "02-页面区块/联系与沟通/联系入口/03-起草邮件.webp",
+        "html": "02-页面区块/联系与沟通/联系入口/03-起草邮件.html"
+      }
+    ]
+  },
+  {
+    "id": "deck",
+    "name": "焦点画廊",
+    "category": "交互控件",
+    "subcategory": "浏览与比较",
+    "note": "03-交互控件/浏览与比较/焦点画廊/README.md",
+    "summary": "一次突出一个对象，保留顺序和前后入口。",
+    "files": [
+      {
+        "name": "焦点画廊",
+        "preview": "03-交互控件/浏览与比较/焦点画廊/焦点画廊.webp",
+        "html": "03-交互控件/浏览与比较/焦点画廊/焦点画廊.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 23 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-23.md"
+    }
+  },
+  {
+    "id": "compare",
+    "name": "前后对照",
+    "category": "交互控件",
+    "subcategory": "浏览与比较",
+    "note": "03-交互控件/浏览与比较/前后对照/README.md",
+    "summary": "沿同一条分界线观察视觉处理前后的差别。",
+    "files": [
+      {
+        "name": "前后对照",
+        "preview": "03-交互控件/浏览与比较/前后对照/前后对照.webp",
+        "html": "03-交互控件/浏览与比较/前后对照/前后对照.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 7 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-07.md"
+    }
+  },
+  {
+    "id": "facet",
+    "name": "分组筛选",
+    "category": "交互控件",
+    "subcategory": "筛选与切换",
+    "note": "03-交互控件/筛选与切换/分组筛选/README.md",
+    "summary": "用少数互斥的标签缩小列表，随时回到全部结果。",
+    "files": [
+      {
+        "name": "分组筛选",
+        "preview": "03-交互控件/筛选与切换/分组筛选/分组筛选.webp",
+        "html": "03-交互控件/筛选与切换/分组筛选/分组筛选.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 6 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-06.md"
+    }
+  },
+  {
+    "id": "period",
+    "name": "周期切换",
+    "category": "交互控件",
+    "subcategory": "筛选与切换",
+    "note": "03-交互控件/筛选与切换/周期切换/README.md",
+    "summary": "在同一张图里对比不同时间范围。",
+    "files": [
+      {
+        "name": "周期切换",
+        "preview": "03-交互控件/筛选与切换/周期切换/周期切换.webp",
+        "html": "03-交互控件/筛选与切换/周期切换/周期切换.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 18 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-18.md"
+    }
+  },
+  {
+    "id": "mode",
+    "name": "阅读模式",
+    "category": "交互控件",
+    "subcategory": "筛选与切换",
+    "note": "03-交互控件/筛选与切换/阅读模式/README.md",
+    "summary": "用一次操作改变阅读环境，文字同步报告当前状态。",
+    "files": [
+      {
+        "name": "阅读模式",
+        "preview": "03-交互控件/筛选与切换/阅读模式/阅读模式.webp",
+        "html": "03-交互控件/筛选与切换/阅读模式/阅读模式.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 26 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-26.md"
+    }
+  },
+  {
+    "id": "quantity",
+    "name": "有界步进器",
+    "category": "交互控件",
+    "subcategory": "输入与调节",
+    "note": "03-交互控件/输入与调节/有界步进器/README.md",
+    "summary": "把允许的范围放在加减操作附近。",
+    "files": [
+      {
+        "name": "有界步进器",
+        "preview": "03-交互控件/输入与调节/有界步进器/有界步进器.webp",
+        "html": "03-交互控件/输入与调节/有界步进器/有界步进器.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 38 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-38.md"
+    }
+  },
+  {
+    "id": "dimmer",
+    "name": "光线调节",
+    "category": "交互控件",
+    "subcategory": "输入与调节",
+    "note": "03-交互控件/输入与调节/光线调节/README.md",
+    "summary": "拖动滑块时同时看到数值和它带来的视觉变化。",
+    "files": [
+      {
+        "name": "光线调节",
+        "preview": "03-交互控件/输入与调节/光线调节/光线调节.webp",
+        "html": "03-交互控件/输入与调节/光线调节/光线调节.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 33 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-33.md"
+    }
+  },
+  {
+    "id": "magnet",
+    "name": "指针吸附",
+    "category": "交互控件",
+    "subcategory": "操作与反馈",
+    "note": "03-交互控件/操作与反馈/指针吸附/README.md",
+    "summary": "指针靠近时轻微移动按钮表面，保持点击热区稳定。",
+    "files": [
+      {
+        "name": "指针吸附",
+        "preview": "03-交互控件/操作与反馈/指针吸附/指针吸附.webp",
+        "html": "03-交互控件/操作与反馈/指针吸附/指针吸附.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 1 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-01.md"
+    }
+  },
+  {
+    "id": "bookmark",
+    "name": "收藏回执",
+    "category": "交互控件",
+    "subcategory": "操作与反馈",
+    "note": "03-交互控件/操作与反馈/收藏回执/README.md",
+    "summary": "用图标填充与短文字一起告诉用户是否收藏。",
+    "files": [
+      {
+        "name": "收藏回执",
+        "preview": "03-交互控件/操作与反馈/收藏回执/收藏回执.webp",
+        "html": "03-交互控件/操作与反馈/收藏回执/收藏回执.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 35 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-35.md"
+    }
+  },
+  {
+    "id": "undo",
+    "name": "归档与撤销",
+    "category": "交互控件",
+    "subcategory": "操作与反馈",
+    "note": "03-交互控件/操作与反馈/归档与撤销/README.md",
+    "summary": "让低风险整理操作立即完成，同时保留反悔入口。",
+    "files": [
+      {
+        "name": "归档与撤销",
+        "preview": "03-交互控件/操作与反馈/归档与撤销/归档与撤销.webp",
+        "html": "03-交互控件/操作与反馈/归档与撤销/归档与撤销.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 8 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-08.md"
+    }
+  },
+  {
+    "id": "commit",
+    "name": "提交与重试",
+    "category": "交互控件",
+    "subcategory": "提交与进度",
+    "note": "03-交互控件/提交与进度/提交与重试/README.md",
+    "summary": "在同一位置呈现待提交、等待、失败与完成。",
+    "files": [
+      {
+        "name": "提交与重试",
+        "preview": "03-交互控件/提交与进度/提交与重试/提交与重试.webp",
+        "html": "03-交互控件/提交与进度/提交与重试/提交与重试.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 30 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-30.md"
+    }
+  },
+  {
+    "id": "checklist",
+    "name": "步骤进度",
+    "category": "交互控件",
+    "subcategory": "提交与进度",
+    "note": "03-交互控件/提交与进度/步骤进度/README.md",
+    "summary": "让完成比例来自实际勾选的条目。",
+    "files": [
+      {
+        "name": "步骤进度",
+        "preview": "03-交互控件/提交与进度/步骤进度/步骤进度.webp",
+        "html": "03-交互控件/提交与进度/步骤进度/步骤进度.html"
+      }
+    ],
+    "source": {
+      "label": "夏夏的AI灵感 · 第 27 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-27.md"
+    }
+  },
+  {
+    "id": "winter",
+    "name": "冬夜星轨",
+    "category": "情境体验",
+    "subcategory": "节日彩蛋",
+    "note": "04-情境体验/节日彩蛋/冬夜星轨/README.md",
+    "summary": "保留原有控件，只给内容封面增加一层可以关闭的节日氛围。",
+    "files": [
+      {
+        "name": "冬夜星轨",
+        "preview": "04-情境体验/节日彩蛋/冬夜星轨/冬夜星轨.webp",
+        "html": "04-情境体验/节日彩蛋/冬夜星轨/冬夜星轨.html"
+      }
+    ],
+    "study": "04-情境体验/节日彩蛋/冬夜星轨/设计拆解.md",
+    "keywords": [
+      "圣诞",
+      "QQ音乐",
+      "播放页",
+      "彩蛋",
+      "飘雪",
+      "节日",
+      "封面",
+      "动效"
+    ]
+  }
+]
