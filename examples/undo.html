@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>归档与撤销 · UI Atlas</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;font:clamp(14px,3.1vw,18px)/1.5 system-ui,"PingFang SC",sans-serif;background:#f2f4fa;color:#172033;padding:12px}
+button,input{font:inherit;accent-color:#3854f5}button{background:#172033;border:0;color:white;padding:.7em 1.18em;cursor:pointer;border-radius:12px;font-weight:560}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ef8e2c;outline-offset:4px}
+button:active:not(:disabled){scale:.97}button:hover:not(:disabled){filter:brightness(1.1)}h2,p{margin:0}h2{font-size:1.25em;letter-spacing:-.025em}
+main{width:min(94%,390px);background:white;padding:1.45em;border-radius:22px;box-shadow:0 22px 65px #17203412,0 2px 6px #17203406}
+small{color:#626b7e}.row{display:flex;align-items:center;justify-content:space-between;gap:.6em}output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}body{background:#e3ecf7}.row{background:#f2f6ff;padding:1.1em .9em;border-radius:12px;margin:1.3em 0}button{font-size:.85em}p{font-size:.86em;color:#445472}.done .row{background:#212a3b;color:white}.done button{background:white;color:#232936}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><main><h2>收件箱</h2><div class="row"><span>◎　设计评审记录</span><button>归档</button></div><p role="status">1 项待整理</p></main>
+<script>const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));(function(){$('button').onclick=()=>{const on=$('main').classList.toggle('done');$('span').textContent=on?'记录已归档':'◎　设计评审记录';$('button').textContent=on?'撤销':'归档';$('p').textContent=on?'收件箱为空':'1 项待整理'}})()</script></html>

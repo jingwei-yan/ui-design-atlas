@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分组筛选 · UI Atlas</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;font:clamp(14px,3.1vw,18px)/1.5 system-ui,"PingFang SC",sans-serif;background:#f2f4fa;color:#172033;padding:12px}
+button,input{font:inherit;accent-color:#3854f5}button{background:#172033;border:0;color:white;padding:.7em 1.18em;cursor:pointer;border-radius:12px;font-weight:560}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ef8e2c;outline-offset:4px}
+button:active:not(:disabled){scale:.97}button:hover:not(:disabled){filter:brightness(1.1)}h2,p{margin:0}h2{font-size:1.25em;letter-spacing:-.025em}
+main{width:min(94%,390px);background:white;padding:1.45em;border-radius:22px;box-shadow:0 22px 65px #17203412,0 2px 6px #17203406}
+small{color:#626b7e}.row{display:flex;align-items:center;justify-content:space-between;gap:.6em}output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}body{background:#f3e9f8}nav{display:flex;flex-wrap:wrap;gap:.25em;margin:1em auto}button{font-size:.85em;padding:.5em .8em;border-radius:30px;color:#55376d;background:#f3effe}button[aria-pressed=true]{background:#643b98;color:white}p{border-top:1px solid #e9e4ee;padding:.75em 0}div{min-height:9em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><main><h2>灵感归档</h2><nav><button aria-pressed="true">全部</button><button>平面</button><button>数字</button><button>影像</button></nav><div aria-live="polite"><p>01　字体排印</p><p>02　响应式网格</p><p>03　交互原型</p><small hidden>这个分类还没有项目，试试「全部」。</small></div></main>
+<script>const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));(function(){all('button').forEach((b,i)=>b.onclick=()=>{
+   all('button').forEach(el=>el.setAttribute('aria-pressed',String(el===b)))
+   all('p').forEach((row,k)=>row.hidden=i!==0&&[1,2,2][k]!==i)
+   $('small').hidden=i!==3
+ })})()</script></html>

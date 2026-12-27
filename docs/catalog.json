@@ -1,0 +1,420 @@
+[
+  {
+    "id": "winter",
+    "name": "冬夜星轨",
+    "role": "节日彩蛋",
+    "summary": "保留原有控件，只给内容封面增加一层可以关闭的节日氛围。",
+    "use": "播放、阅读或回顾页有稳定的视觉区域时，把内容缩略图挂在轨道上。色温响应内容，操作位置保持不变。",
+    "avoid": "支付、登录、紧急提醒和信息密集的工具页优先交给主任务。不要用闪光覆盖文字，也不要根据配色推断专属活动。",
+    "test": "在日常、冰蓝与暖金之间切换。进度和控制位置应当保持不变。暂停和系统减少动态效果时，粒子停止移动。",
+    "source": {
+      "label": "QQ 音乐圣诞播放页",
+      "study": "winter.md",
+      "url": "https://github.com/jingwei-yan/ui-design-atlas/blob/main/docs/winter.md",
+      "observation": "截图中，QQ 音乐把冰蓝树形、盘绕光带、小卡片和顶端音符集中在封面区域，播放进度与操作按钮仍在下方。这里借鉴视觉区与操作区的分工，用原创轨道和抽象图卡演示。截图不能说明歌曲触发规则或实际渲染技术。"
+    },
+    "keywords": "圣诞 QQ音乐 播放页 彩蛋 飘雪 节日 封面 动效",
+    "group": "情境体验",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/winter",
+    "origin": "https://github.com/jingwei-yan/ui-design-atlas/blob/main/docs/winter.md"
+  },
+  {
+    "id": "compare",
+    "name": "前后对照",
+    "role": "内容比较",
+    "summary": "沿同一条分界线观察视觉处理前后的差别。",
+    "use": "两个版本的内容与视角一致，只有材质、色调或标注发生变化时，允许用户逐步揭开。",
+    "avoid": "构图不同或两侧都需要阅读长文时，改为并排。",
+    "test": "拖到两端应能分别看清两版，方向键也能调整。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 7 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-07.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/compare",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-07.md"
+  },
+  {
+    "id": "period",
+    "name": "周期切换",
+    "role": "导航切换",
+    "summary": "在同一张图里对比不同时间范围。",
+    "use": "看的是同一个指标，变化的只有日期范围。选中状态、单位和图表同时更新。",
+    "avoid": "跨页面跳转或需要回退历史时，用链接。",
+    "test": "切换周、月，检查数字、时间口径和柱形一起变化。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 18 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-18.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/period",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-18.md"
+  },
+  {
+    "id": "quantity",
+    "name": "有界步进器",
+    "role": "精确输入",
+    "summary": "把允许的范围放在加减操作附近。",
+    "use": "购物数量、协作席位等小范围整数，明确告知上下限。",
+    "avoid": "范围很大时增加直接输入，避免用户不停点按。",
+    "test": "连续减到下限再加到上限。越界方向禁用，合计同步变化。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 38 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-38.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/quantity",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-38.md"
+  },
+  {
+    "id": "commit",
+    "name": "提交与重试",
+    "role": "状态反馈",
+    "summary": "在同一位置呈现待提交、等待、失败与完成。",
+    "use": "提交涉及等待时立即禁用重复操作。失败说明能否重试，保留已经写好的内容。",
+    "avoid": "任务耗时很长时应后台执行，并允许离开页面后回来查看。",
+    "test": "模拟一次失败，检查内容是否保留，再重试并确认完成。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 30 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-30.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/commit",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-30.md"
+  },
+  {
+    "id": "dimmer",
+    "name": "光线调节",
+    "role": "连续输入",
+    "summary": "拖动滑块时同时看到数值和它带来的视觉变化。",
+    "use": "亮度、强度等连续参数，拖动先预览，松手后再提交到外部服务。",
+    "avoid": "只有三四个合法档位时，展示具体选项。",
+    "test": "切到两个端点，数值仍要可见。键盘 Home 和 End 到达边界。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 33 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-33.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/dimmer",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-33.md"
+  },
+  {
+    "id": "mode",
+    "name": "阅读模式",
+    "role": "偏好设置",
+    "summary": "用一次操作改变阅读环境，文字同步报告当前状态。",
+    "use": "偏好立即生效，用户能以同样的操作撤销它。",
+    "avoid": "需要审批或另按保存才生效时，用表单并明确提交。",
+    "test": "用空格切换两次，核对开关、说明与底色都回到原状。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 26 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-26.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/mode",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-26.md"
+  },
+  {
+    "id": "undo",
+    "name": "归档与撤销",
+    "role": "状态反馈",
+    "summary": "让低风险整理操作立即完成，同时保留反悔入口。",
+    "use": "归档、移出列表等可逆操作。撤销时恢复原来的位置。",
+    "avoid": "删除账户、转账等高后果操作需要单独确认。",
+    "test": "归档后用键盘撤销，条目原位恢复，焦点可继续移动。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 8 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-08.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/undo",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-08.md"
+  },
+  {
+    "id": "deck",
+    "name": "焦点画廊",
+    "role": "内容浏览",
+    "summary": "一次突出一个对象，保留顺序和前后入口。",
+    "use": "多个项目之间存在叙事顺序，允许手动翻看。",
+    "avoid": "用户需要同时比价或寻找特定记录时，用并排卡片或清单。",
+    "test": "从最后一张回到第一张，标题、图片、序号必须一致。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 23 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-23.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/deck",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-23.md"
+  },
+  {
+    "id": "bookmark",
+    "name": "收藏回执",
+    "role": "状态反馈",
+    "summary": "用图标填充与短文字一起告诉用户是否收藏。",
+    "use": "用户稍后还要找回内容，开关有明确的两种状态。",
+    "avoid": "一次性提交不要使用可反复切换的心形或星标。",
+    "test": "连续点击两次，计数和状态回到初始值。只改变演示数据。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 35 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-35.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/bookmark",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-35.md"
+  },
+  {
+    "id": "checklist",
+    "name": "步骤进度",
+    "role": "进度反馈",
+    "summary": "让完成比例来自实际勾选的条目。",
+    "use": "材料收集、入门清单等步骤数已知且允许回退的任务。",
+    "avoid": "不知道任务总量时，用阶段说明，避免伪造百分比。",
+    "test": "全部勾选，再反选一项，进度和完成提示同步回退。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 27 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-27.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/checklist",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-27.md"
+  },
+  {
+    "id": "magnet",
+    "name": "指针吸附",
+    "role": "主操作",
+    "summary": "指针靠近时轻微移动按钮表面，保持点击热区稳定。",
+    "use": "作品集或活动页只有一个重点入口时，引导视线靠近。",
+    "avoid": "高频工具栏、相邻按钮和危险操作使用稳定位置。",
+    "test": "移开指针恢复原位，触摸或键盘仍能触发。减少动态效果时关闭位移。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 1 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-01.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/magnet",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-01.md"
+  },
+  {
+    "id": "facet",
+    "name": "分组筛选",
+    "role": "内容检索",
+    "summary": "用少数互斥的标签缩小列表，随时回到全部结果。",
+    "use": "类别有限，读者需要确认每个条件会留下哪些结果。",
+    "avoid": "多条件可以同时成立时，使用复选框并允许清除。",
+    "test": "选中没有项目的分类，再点全部。列表应完整恢复。",
+    "source": {
+      "label": "夏夏的AI灵感 · 第 6 期",
+      "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-06.md"
+    },
+    "keywords": "",
+    "group": "交互控件",
+    "widget": true,
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/facet",
+    "origin": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-06.md"
+  },
+  {
+    "id": "part-nav",
+    "section": "nav",
+    "name": "顶部导航",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "让人知道自己在哪，能去哪里。",
+    "use": "横向 · 栏目名称短、入口少时把链接摊开。\n胶囊 · 同级栏目频繁切换时，用底色标出当前项。\n索引 · 空间紧张或栏目较多时，折叠进目录，保留品牌入口。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "窄屏能展开和收起目录。隐藏区块后不留下死链接。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-nav",
+    "origin": ""
+  },
+  {
+    "id": "part-hero",
+    "section": "hero",
+    "name": "首屏介绍",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "让访客用一句话判断这里是否适合自己。",
+    "use": "图文分栏 · 一句主张配一张能说明它的主图，按钮指向下一步。\n居中 · 只传递一个结论时居中，删掉竞争视线的插图。\n图像在左 · 作品本身是证据时，让人先看图，再读解释。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "首屏只有一个主操作。没有鼠标时也能抵达下一屏。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-hero",
+    "origin": ""
+  },
+  {
+    "id": "part-works",
+    "section": "works",
+    "name": "作品展示",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "给访客足够的证据，判断作品是否匹配需求。",
+    "use": "双列 · 并排比较视觉风格，统一图片比例和标题位置。\n清单 · 项目较多时，突出名称和领域，缩短纵向距离。\n单列 · 需要按顺序读案例时，让每项独占一行。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "点开任一项目能读到细节。关闭后焦点回到原卡片。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-works",
+    "origin": ""
+  },
+  {
+    "id": "part-about",
+    "section": "about",
+    "name": "关于介绍",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "交代身份、边界和协作方式，减少猜测。",
+    "use": "左右对照 · 左侧用短标题定位问题，右侧给出事实。\n居中 · 文字少、需要停顿时用居中的窄版心。\n引言 · 提炼能代表立场的一句话，保留必要上下文。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "去掉图像后，读者依然能说出你做什么、为谁做。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-about",
+    "origin": ""
+  },
+  {
+    "id": "part-features",
+    "section": "features",
+    "name": "核心功能",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "说明产品能替用户完成哪些具体工作。",
+    "use": "并排 · 三项能力地位相近时用同等面积。\n分行 · 说明较长时每行介绍一项，方便扫读。\n重点突出 · 一项是核心卖点时，给它更多空间。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "每一项都对应一个动作和一个结果，避免只写形容词。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-features",
+    "origin": ""
+  },
+  {
+    "id": "part-plans",
+    "section": "plans",
+    "name": "方案选择",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "在做选择之前看清价格、差异和限制。",
+    "use": "对比卡 · 套餐少时，按相同顺序排列权益。\n逐行 · 优先看价格时，让价格靠右对齐。\n重点突出 · 有明确目标受众时，突出第一个方案的适用条件。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "切换方案只改变选中状态，金额和周期始终可见，不产生订单。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-plans",
+    "origin": ""
+  },
+  {
+    "id": "part-faq",
+    "section": "faq",
+    "name": "常见问题",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "解除行动前最后一个具体疑问。",
+    "use": "折叠 · 问题多而独立时，按需展开。\n首项展开 · 把最常被问到的问题直接回答。\n全展开 · 内容短或需要打印时，全部展开便于查找。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "键盘可以打开答案，窄屏下长文本自然换行。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-faq",
+    "origin": ""
+  },
+  {
+    "id": "part-metrics",
+    "section": "metrics",
+    "name": "关键指标",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "帮助读者发现变化并确定接下来查什么。",
+    "use": "数字卡 · 并排展示同一统计窗口内的几个数值。\n对齐列表 · 指标较多时，对齐单位和变化值。\n突出首项 · 只有一个核心指标时，把它放到第一行。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "说明时间范围与单位。升降用文字或符号表达，不只用颜色。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-metrics",
+    "origin": ""
+  },
+  {
+    "id": "part-list",
+    "section": "list",
+    "name": "搜索列表",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "从多条记录中定位目标，并处理找不到的情况。",
+    "use": "紧凑 · 高频查找时提高一屏内的有效行数。\n卡片 · 需要读摘要时，给每项更多留白。\n编号 · 顺序有意义时保留原始编号。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "输入不存在的词可见空结果。清除搜索后恢复全部数据。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-list",
+    "origin": ""
+  },
+  {
+    "id": "part-settings",
+    "section": "settings",
+    "name": "偏好设置",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "让用户修改可逆的个人偏好。",
+    "use": "开关 · 二元偏好立即切换，保留文字标签。\n勾选 · 多项可以独立选择时，使用复选框。\n分组 · 说明文字较长时，分区隔开选项。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "可用空格切换，状态有文本回执。刷新后恢复演示初值。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-settings",
+    "origin": ""
+  },
+  {
+    "id": "part-contact",
+    "section": "contact",
+    "name": "联系入口",
+    "role": "三种布局",
+    "group": "页面区块",
+    "summary": "让访客看清联系地址，自主决定是否发送。",
+    "use": "邮件链接 · 用户熟悉邮件客户端时，直接唤起写信窗口。\n复制地址 · 跨设备或邮箱不确定时，给可复制的纯文本地址。\n起草邮件 · 有必要了解需求时，先在本地整理一段留言。",
+    "avoid": "区块没有直接服务于页面任务时，先试着移除它。",
+    "test": "邮箱始终可读。未发送时不显示发送成功。地址错误时给出修复提示。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/part-contact",
+    "origin": ""
+  },
+  {
+    "id": "page-portfolio",
+    "template": "portfolio",
+    "name": "个人作品集",
+    "role": "完整流程",
+    "group": "页面模板",
+    "summary": "看完代表作后联系工作室",
+    "use": "寻找设计合作的客户。页面顺序为 顶部导航 → 首屏介绍 → 作品展示 → 关于介绍 → 联系入口。",
+    "avoid": "先替换样例内容，删掉与任务无关的区块。模板里没有真实后台。",
+    "test": "检查用户能否完成「看完代表作后联系工作室」，并说明最后一步如何判断成功。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/page-portfolio",
+    "origin": ""
+  },
+  {
+    "id": "page-product",
+    "template": "product",
+    "name": "产品落地页",
+    "role": "完整流程",
+    "group": "页面模板",
+    "summary": "了解核心功能，选出合适的套餐",
+    "use": "正在比较协作工具的团队。页面顺序为 顶部导航 → 首屏介绍 → 核心功能 → 方案选择 → 常见问题 → 联系入口。",
+    "avoid": "先替换样例内容，删掉与任务无关的区块。模板里没有真实后台。",
+    "test": "检查用户能否完成「了解核心功能，选出合适的套餐」，并说明最后一步如何判断成功。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/page-product",
+    "origin": ""
+  },
+  {
+    "id": "page-dashboard",
+    "template": "dashboard",
+    "name": "数据工作台",
+    "role": "完整流程",
+    "group": "页面模板",
+    "summary": "查看交付概况，定位待确认项目",
+    "use": "每周复盘的项目负责人。页面顺序为 顶部导航 → 关键指标 → 搜索列表 → 偏好设置。",
+    "avoid": "先替换样例内容，删掉与任务无关的区块。模板里没有真实后台。",
+    "test": "检查用户能否完成「查看交付概况，定位待确认项目」，并说明最后一步如何判断成功。",
+    "link": "https://jingwei-yan.github.io/ui-design-atlas/#case/page-dashboard",
+    "origin": ""
+  }
+]

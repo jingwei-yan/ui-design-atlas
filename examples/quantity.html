@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>有界步进器 · UI Atlas</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;font:clamp(14px,3.1vw,18px)/1.5 system-ui,"PingFang SC",sans-serif;background:#f2f4fa;color:#172033;padding:12px}
+button,input{font:inherit;accent-color:#3854f5}button{background:#172033;border:0;color:white;padding:.7em 1.18em;cursor:pointer;border-radius:12px;font-weight:560}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ef8e2c;outline-offset:4px}
+button:active:not(:disabled){scale:.97}button:hover:not(:disabled){filter:brightness(1.1)}h2,p{margin:0}h2{font-size:1.25em;letter-spacing:-.025em}
+main{width:min(94%,390px);background:white;padding:1.45em;border-radius:22px;box-shadow:0 22px 65px #17203412,0 2px 6px #17203406}
+small{color:#626b7e}.row{display:flex;align-items:center;justify-content:space-between;gap:.6em}output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}body{background:#ede9de}main{text-align:center}.row{margin:1em 0;padding:.55em;background:#f4f5f1;border-radius:20px}output{font-size:3em;line-height:1.4;font-weight:650;letter-spacing:-.04em}button{font-size:1.55em;height:2em;width:2em;border-radius:50%;padding:0;background:#245446}p{font-size:.83em;color:#567468}b{display:block;margin-top:.3em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><main><small>STUDIO　/　协作空间</small><h2>团队席位</h2><div class="row"><button aria-label="减少席位">−</button><output>03</output><button aria-label="增加席位">+</button></div><p>每席 ¥12　·　1 至 12 人</p><b>合计 ¥36</b></main>
+<script>const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));(function(){
+   let n=3
+   const [less,more]=all('button')
+   function set(v){
+     n=Math.min(12,Math.max(1,v));less.disabled=n===1;more.disabled=n===12
+     $('output').textContent=String(n).padStart(2,'0');$('b').textContent='合计 ¥'+12*n
+     if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('output').animate([{transform:'translateY(4px)'},{transform:'translateY(0)'}],140)
+   }
+   less.onclick=()=>set(n-1);more.onclick=()=>set(n+1)
+ })()</script></html>

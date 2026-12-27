@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>指针吸附 · UI Atlas</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;font:clamp(14px,3.1vw,18px)/1.5 system-ui,"PingFang SC",sans-serif;background:#f2f4fa;color:#172033;padding:12px}
+button,input{font:inherit;accent-color:#3854f5}button{background:#172033;border:0;color:white;padding:.7em 1.18em;cursor:pointer;border-radius:12px;font-weight:560}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ef8e2c;outline-offset:4px}
+button:active:not(:disabled){scale:.97}button:hover:not(:disabled){filter:brightness(1.1)}h2,p{margin:0}h2{font-size:1.25em;letter-spacing:-.025em}
+main{width:min(94%,390px);background:white;padding:1.45em;border-radius:22px;box-shadow:0 22px 65px #17203412,0 2px 6px #17203406}
+small{color:#626b7e}.row{display:flex;align-items:center;justify-content:space-between;gap:.6em}output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}body{background-color:#23243b;background-image:radial-gradient(#ffffff22 1px,transparent 1px);background-size:18px 18px}main{background:none;box-shadow:none;text-align:center;color:white}button{padding:1em;color:#111;background:none;display:inline-block}span{display:block;padding:1em 1.75em;border-radius:45px;transition:translate .18s;background:#ccfa6b;box-shadow:0 0 45px #aeff472e;font-size:1.2em}output{display:block;font-size:.82em;color:#cdcfeb;margin-top:1.6em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><main><div><button><span>查看灵感　↗</span></button></div><output>靠近按钮，试试轻微吸附</output></main>
+<script>const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));(function(){
+   const btn=$('button')
+   btn.onpointermove=e=>{
+     if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+     const r=btn.getBoundingClientRect()
+     $('span').style.translate=(e.clientX-r.x-r.width/2)*.15+'px '+(e.clientY-r.y-r.height/2)*.2+'px'
+   }
+   btn.onpointerleave=()=>$('span').style.translate=''
+   const ideas=['给主操作保留稳定的点击区域。','给触屏用户提供点按反馈。','允许用户减少动态效果。']
+   let i=0;btn.onclick=()=>{$('output').textContent=ideas[i++%3]}
+ })()</script></html>

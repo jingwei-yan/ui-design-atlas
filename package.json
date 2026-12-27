@@ -1,0 +1,16 @@
+{
+  "name": "ui-design-atlas",
+  "private": true,
+  "version": "0.1.0",
+  "description": "从任务拆分到可运行页面的 UI 设计手册",
+  "type": "module",
+  "scripts": {
+    "test": "node tests/check.mjs",
+    "covers": "node tools/build.mjs",
+    "start": "python3 -m http.server 4180 --bind 127.0.0.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
+  }
+}

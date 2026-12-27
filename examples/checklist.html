@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>步骤进度 · UI Atlas</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;font:clamp(14px,3.1vw,18px)/1.5 system-ui,"PingFang SC",sans-serif;background:#f2f4fa;color:#172033;padding:12px}
+button,input{font:inherit;accent-color:#3854f5}button{background:#172033;border:0;color:white;padding:.7em 1.18em;cursor:pointer;border-radius:12px;font-weight:560}
+button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #ef8e2c;outline-offset:4px}
+button:active:not(:disabled){scale:.97}button:hover:not(:disabled){filter:brightness(1.1)}h2,p{margin:0}h2{font-size:1.25em;letter-spacing:-.025em}
+main{width:min(94%,390px);background:white;padding:1.45em;border-radius:22px;box-shadow:0 22px 65px #17203412,0 2px 6px #17203406}
+small{color:#626b7e}.row{display:flex;align-items:center;justify-content:space-between;gap:.6em}output{font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}body{background:#dcf2e4}output{color:#207146;font-weight:bold}progress{height:13px;width:100%;margin:15px 0;accent-color:#168454}label{display:block;line-height:2.5}input{accent-color:#168454;width:18px;height:18px;vertical-align:middle}label:has(:checked){text-decoration:line-through;color:#62746b}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><main><div class="row"><h2>发布前检查</h2><output>1 / 3</output></div><progress max="3" value="1" aria-label="完成进度"></progress><label><input type="checkbox" checked> 核对长标题</label><label><input type="checkbox"> 走一次键盘路径</label><label><input type="checkbox"> 测试移动端</label></main>
+<script>const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));(function(){$('main').onchange=()=>{const done=all('input:checked').length;$('progress').value=done;$('output').textContent=done===3?'全部完成':done+' / 3'}})()</script></html>
