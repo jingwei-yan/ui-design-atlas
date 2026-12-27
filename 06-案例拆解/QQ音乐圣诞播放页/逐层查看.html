@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QQ 音乐圣诞播放页 · 图层研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#181d2a;font:15px/1.55 system-ui,"PingFang SC",sans-serif}
+main{max-width:1150px;margin:auto;padding:28px 26px}header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+h1{font-size:25px;letter-spacing:-.04em;line-height:1.35;margin:5px 0 0}b.k{font-size:11px;letter-spacing:2px;color:#4358b5}
+p{margin:8px 0}small,footer{color:#586375;font-size:13px}button{font:inherit;font-size:13px;border:1px solid #d6dce7;background:white;color:#25334c;border-radius:8px;min-height:36px;padding:6px 10px;cursor:pointer}
+button:hover{background:#f0f3fe}button:focus-visible,input:focus-visible{outline:3px solid #4267fa;outline-offset:3px}
+#save{background:#233cbb;color:white;border-color:#233cbb}article{display:grid;grid-template-columns:1fr minmax(370px,42%);align-items:start;gap:20px}
+.stage{display:flex;gap:12px;justify-content:center;padding:12px 16px 18px;background:#181e2b;color:#fff;border-radius:16px;position:sticky;top:12px}
+figure{margin:0;max-width:100%;width:min(100%,350px,33vh);min-width:0}figure div{position:relative;width:100%}
+canvas,img{display:block;width:100%;height:auto;aspect-ratio:706/1536;border-radius:10px;background:#090b15}
+.mark{position:absolute;display:none;border:2px solid #ffcc65;box-shadow:0 0 0 1px #3337,inset 0 0 0 1px #3336;pointer-events:none}
+figcaption{font-size:12px;text-align:center;padding-bottom:8px;letter-spacing:1px;color:#e3e7f3}
+aside{background:white;border:1px solid #e1e5ee;padding:18px 20px;border-radius:16px}
+.row,.actions{display:flex;align-items:center;gap:6px}.row{padding:5px 0;border-bottom:1px solid #eef0f5}.actions{flex-wrap:wrap;gap:8px}
+.row label{display:flex;flex:1;align-items:center;cursor:pointer;gap:6px;font-weight:550;font-size:14px}
+input{width:17px;height:17px;accent-color:#3d58c9;cursor:pointer}span.num{font:12px monospace;color:#727e9b}
+#note{background:#f0f3fe;color:#243672;font-size:14px;padding:12px 14px;border-radius:10px;min-height:68px}
+.row button{border:none;min-height:34px;padding:5px 8px;color:#354eac}.row.selected{background:#f5f7ff}
+.actions .tag{margin-left:auto;font-variant-numeric:tabular-nums;color:#536286}aside small{display:block;margin-top:10px}footer{margin-top:18px}
+@media(max-width:780px){main{padding:14px}header{align-items:flex-start;flex-wrap:wrap}h1{font-size:20px}article{grid-template-columns:1fr;gap:10px}.stage{z-index:2;top:0;padding:6px 10px 10px;gap:7px}figure{width: min(48%,18vh)}figcaption{font-size:11px;padding-bottom:4px}aside{padding:13px}.row label{gap:4px}.row button{padding:5px 6px}.row{padding:6px 0}#note{min-height:0}}
+@media(max-height:490px){.stage{position:static}figure{width:44%}}
+</style></head><body>
+<main>
+<header><div><b class="k">UI ATLAS　 /　CASE 01</b><h1>QQ 音乐圣诞播放页 · 图层拆解</h1></div><div class="actions"><button id="reset">还原</button><button id="guide" aria-pressed="false">标出位置</button><button id="save">导出当前 PNG</button></div></header>
+<article><div class="stage"><figure><figcaption id="cap">分层重绘</figcaption><div><canvas id="main" width="706" height="1536" aria-label="圣诞播放页分层重绘"></canvas><i class="mark"></i></div></figure></div>
+<aside><div class="actions"><button id="less">上一层</button><button id="more">下一层</button><button id="without">去掉灯带</button><span class="tag" id="count"></span></div>
+<p id="note" aria-live="polite"></p><div id="rows"></div>
+<small>勾选显示或隐藏。点「单看」分离一个元素，点「叠到此层」看它加入后的构图。透明区域在这里显示为深色。</small></aside></article>
+<footer>依据一张静态画面手工重绘。分层是便于学习的划分，卡片、标题与信息栏为替代设计。示例没有音频，画面里的播放按钮只表示位置。</footer>
+</main><script>
+// 以 706 × 1536 为统一坐标，所有形状都由代码绘制。没有原图贴图或音频。
+const W=706,H=1536,TAU=Math.PI*2
+const sheet=(w=W,h=H)=>Object.assign(document.createElement('canvas'),{width:w,height:h})
+let seed=87
+function rnd(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
+const mix=(a,b)=>a+(b-a)*rnd()
+const fuzz=()=>rnd()+rnd()+rnd()-1.5
+const col=(rgb,a)=>'rgba('+rgb+','+a+')'
+let c
+function fill(x,y,w,h,color,r=0){c.fillStyle=color;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
+function dot(x,y,r,color){c.fillStyle=color;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+function oval(x,y,rx,ry,color,angle=0){c.beginPath();c.ellipse(x,y,rx,ry,angle,0,TAU);c.fillStyle=color;c.fill()}
+function halo(x,y,r,rgb,p,h=r){
+  c.save();c.translate(x,y);c.scale(1,h/r)
+  const g=c.createRadialGradient(0,0,0,0,0,r)
+  for(const [a,b] of [[0,1],[.16,.78],[.42,.36],[.74,.11],[1,0]])g.addColorStop(a,col(rgb,p*b))
+  fill(-r,-r,2*r,2*r,g);c.restore()
+}
+function line(d,s,w=1,fc=''){
+  const p=new Path2D(d)
+  if(fc){c.fillStyle=fc;c.fill(p)}
+  if(s){c.lineWidth=w;c.strokeStyle=s;c.lineJoin='round';c.lineCap='round';c.stroke(p)}
+}
+function text(t,x,y,size,color,weight=400,font='"PingFang SC",system-ui',align='left'){
+  c.fillStyle=color;c.textAlign=align;c.font=weight+' '+size+'px '+font;c.fillText(t,x,y)
+}
+function glint(x,y,r,rgb='245,250,255',ang=0){
+  halo(x,y,r*.9,rgb,.56)
+  c.save();c.translate(x,y);c.rotate(ang)
+  for(let i=0;i<4;i++){
+    let g=c.createLinearGradient(0,0,r,0);g.addColorStop(0,col(rgb,1));g.addColorStop(.13,col(rgb,.7));g.addColorStop(1,col(rgb,0))
+    line('M0 '+(-r*.042)+' Q'+r*.18+' 0 '+r+' 0 Q'+r*.2+' 0 0 '+r*.04+' Z','',0,g);c.rotate(Math.PI/2)
+  }
+  dot(0,0,r*.041,'#fff');c.restore()
+}
+function night(){
+  const g=c.createLinearGradient(0,0,0,H)
+  for(const [a,b] of [[0,'#05050f'],[.24,'#0b081b'],[.48,'#0a0b17'],[.61,'#0a0b16'],[1,'#0b0c16']])g.addColorStop(a,b)
+  fill(0,0,W,H,g)
+  halo(354,500,375,'67,42,99',.33,520)
+  halo(350,777,327,'45,74,139',.38,223)
+  halo(350,870,370,'48,90,171',.33,65)
+  for(let j=0;j<18;j++)halo(mix(165,565),mix(844,909),mix(48,200),'100,135,204',mix(.02,.09),mix(.7,11))
+  for(let j=0;j<130;j++)halo(mix(0,W),mix(28,850),mix(15,142),'116,84,146',.037,mix(17,110))
+}
+function sky(){
+ for(let i=0;i<1590;i++){
+   const x=rnd()*W,y=rnd()*922,r=.26+Math.pow(rnd(),4)*1.4
+   dot(x,y,r,col('208,219,250',rnd()*.45))
+   if(i%16===0)halo(x,y,6,'168,197,233',.25)
+   if(i%53===0)glint(x,y,mix(4,8))
+ }
+ for(let i=0;i<130;i++)halo(rnd()*W,rnd()*920,mix(3,13),'180,192,227',mix(.04,.23))
+}
+// 分层枝冠由锥面上的点和带随机偏移的小簇组成。边缘比中轴稍亮。
+function tree(){
+  const blue=['60,118,215','89,158,253','128,181,255','173,218,255','197,223,255','88,133,208']
+  halo(353,617,234,'84,138,242',.21,370)
+  halo(350,802,278,'65,116,207',.28,79)
+  const rows=[[284,333,24],[292,377,40],[316,424,66],[348,473,80],[403,521,98],[449,573,128],[506,630,149],[559,690,178],[620,755,201],[684,829,230]]
+  for(const [top,bottom,R] of rows.reverse()){
+    const n=Math.round(R*5.6)+70
+    for(let i=0;i<n;i++){
+      const a=rnd()*TAU, f=Math.sqrt(rnd()), edge=Math.pow(f,1.35)
+      const rad=R*edge*(.93+.075*Math.sin(11*a)+fuzz()*.148)
+      const z=Math.cos(a),x=352+Math.sin(a)*rad+fuzz()*6,y=top+(bottom-top)*f+rad*.114*z+fuzz()*(5+R*.043)
+      const power=(.55+.45*rnd())*(.76-.52*Math.max(0,z))*(.57+.6*edge)
+      halo(x,y,5+R*.047,'75,141,242',.15*power)
+      for(let k=0;k<13;k++){
+        const dx=x+fuzz()*(6+R*.055),dy=y+fuzz()*(6+R*.049)
+        const color=blue[0|rnd()*blue.length], size=.28+rnd()**3*1.55
+        if(k===1)halo(dx,dy,4.2,'139,197,255',.2*power)
+        dot(dx,dy,size,col(color,(.12+.66*rnd())*power))
+        if(rnd()<.0015)glint(dx,dy,mix(4,11),'156,201,255')
+      }
+    }
+  }
+  for(let j=0;j<9000;j++){
+    const t=Math.sqrt(rnd()),radius=237*t
+    dot(352+mix(-1,1)*radius,284+t*561+fuzz()*24,rnd()*1.35,col('124,174,250',rnd()*.43))
+  }
+  glint(366,855,21,'119,185,255');glint(265,790,16,'154,205,255')
+}
+function starPath(n=5,inner=.46){
+  let path=''
+  for(let i=0;i<n*2;i++){
+    const a=i*Math.PI/n-Math.PI/2,r=i%2?inner:1
+    path+=(i?' L':'M')+r*Math.cos(a)+' '+r*Math.sin(a)
+  }return path+'Z'
+}
+function snow(r,color){
+  c.save();c.scale(r,r)
+  for(let i=0;i<6;i++){
+    line('M0 0V-1M-.19 -.73L0 -.57L.19 -.73M-.14 -.93L0 -.81L.14 -.93',color,.103)
+    c.rotate(TAU/6)
+  }c.restore()
+}
+function hangingIcon(type,r){
+  if(type===0)snow(r,'#f7f9ff')
+  if(type===1){c.save();c.scale(r,r);line(starPath(5,.55),'white',.17);c.restore()}
+  if(type===2){
+    const g=c.createRadialGradient(-r*.33,-r*.56,0,0,0,r)
+    g.addColorStop(0,'#fff');g.addColorStop(.65,'#babcd3');g.addColorStop(1,'#fff')
+    dot(0,0,r,g);oval(0,0,r*.93,r*.21,'#fff',-.15);dot(-r*.34,-r*.51,r*.16,'white')
+    fill(-2,-r-2,4,4,'white')
+  }
+}
+function pendants(){
+  const objs=[[373,319,347,2,8],[365,399,437,0,16],[439,425,463,1,11],[236,488,511,2,9],[360,535,566,1,14],[495,544,578,0,13],[190,611,641,2,9],[378,669,706,0,15],[525,668,692,1,10],[149,729,747,1,10],[241,783,812,1,14],[351,802,837,0,15],[572,791,814,2,10]]
+  for(const [x,y0,y,k,r] of objs){
+    line('M'+x+' '+y0+' V'+(y-r+1),'#f4f4ffcb',1.2)
+    halo(x,y,2.3*r,'239,240,255',.49)
+    c.save();c.translate(x,y);c.shadowColor='#fff';c.shadowBlur=5;hangingIcon(k,r);c.restore()
+    if(k===0||k===1)glint(x,y,.67*r)
+  }
+}
+// 灯带的远侧用断续、低透明度的路径，近侧连续。按截图中几个转折点拟合。
+function ribbon(){
+  const strands=[
+   ['M358 282 C374 294 388 307 369 320',1],
+   ['M369 320 C351 334 299 348 295 364',.47],
+   ['M295 364 C283 389 454 413 442 425',1],
+   ['M442 425 C434 445 231 448 235 487',.26],
+   ['M235 487 C234 514 399 537 495 544',1],
+   ['M495 544 C500 560 182 553 186 611',.19],
+   ['M186 611 C186 657 489 685 540 666',1],
+   ['M540 666 C537 681 144 658 144 732',.15],
+   ['M144 732 C144 790 511 834 580 790',1],
+   ['M580 790 C608 758 333 761 214 754',.085]
+  ]
+  c.save()
+  c.globalCompositeOperation='lighter'
+  for(const [d,alpha] of strands) {
+    const path=document.createElementNS('http://www.w3.org/2000/svg','path')
+    path.setAttribute('d',d)
+    const len=path.getTotalLength()
+    for(let j=0;j<len;j+=1.1){
+      const {x,y}=path.getPointAtLength(j)
+      const p=alpha===1?.8+.18*rnd():Math.min(1,alpha*.24+.94*Math.pow(Math.abs(j/len*2-1),6))
+      halo(x,y,8.5,'238,231,246',.071*p)
+      dot(x,y,1.1+rnd()*.53,col('255,253,247',p*.73))
+      for(let m=0;m<5;m++){
+        const dx=x+fuzz()*6,dy=y+fuzz()*(m===0?9:4)
+        dot(dx,dy,mix(.28,1.14),col('255,251,235',p*mix(.18,.88)))
+      }
+      if(rnd()<.006&&p>.75)glint(x,y,mix(4,10))
+    }
+  }
+  c.restore()
+}
+function postcard(k){
+  const palettes=[['#036561','#9ed1bc'],['#15375f','#759fc1'],['#a82c22','#f3ad57'],['#622138','#cd6461'],['#c27320','#f0cf80'],['#252045','#8978a8']]
+  const [a,b]=palettes[k]
+  fill(-23,-28,46,57,'#cfac72',.8);fill(-21,-26,42,53,'#f3d595')
+  let g=c.createLinearGradient(0,-26,0,25);g.addColorStop(0,a);g.addColorStop(1,b);fill(-20,-25,40,51,g)
+  for(let i=0;i<68;i++)dot(mix(-19,19),mix(-24,24),mix(.1,.75),'#fff0b993')
+  c.save()
+  if(k===0){
+    for(const x of [-11,0,12]){
+      c.save();c.translate(x,x===0?-6:3)
+      for(let i=0;i<3;i++){
+        line('M0 '+(-9+i*6)+'l-8 16 h16 Z','',0,'#e6ead7')
+        line('M0 '+(-5+i*6)+'l-8 14 h16 Z','',0,'#053c3d')
+      }c.restore()
+    }
+  }else if(k===1){
+    dot(0,12,13,'#fff4d8');dot(-1,-2,9,'#fff4d8');fill(-10,-11,20,3,a);fill(-7,-18,13,8,a)
+    dot(-4,-3,1.2,'#201b36');dot(2,-3,1.2,'#201b36');line('M0 0L-7 2L0 3Z','',0,'#ff8436')
+    line('M-10 6 Q3 10 10 5 L16 14','#c23224',4)
+  }else if(k===2){
+    fill(-16,-7,32,27,'#752716');fill(-11,-4,22,24,'#321523')
+    fill(-19,-10,38,4,'#ecb44e')
+    line('M-7 17Q-13 10 1 -1Q-2 7 6 7Q13 18 2 19Z','',0,'#ffb230')
+    dot(0,14,4,'#fff9aa')
+  }else if(k===3){
+    line('M14 -15 L7 0 Q16 -3 16 -6 L13 4 Q8 10 2 10 L-12 20 L-7 8 Q-18 0 -16 -13 Q-9 -4 -4 -3 Q-7 -10 -6 -17 Q0 -7 4 -6 Z','',0,'#ffebba')
+    line('M6 3 Q10 5 15 2 L18 4','white',1.2)
+  }else if(k===4){
+    dot(0,1,15,'#ffe5a3');line('M-8 4L-11 -3L-2 1L7 -2L11 -10M-3 3L-5 10M4 3L6 10M9 -6L4 -10M9 -6L14 -14','#603322',2.5);oval(0,2,9,4,'#603322')
+  }else {
+    line('M-14 17L0 -14L15 17Z','',0,'#d1b0c0');line('M0 -17V16','#f8e4cb',1.2);glint(0,-13,9,'255,212,155')
+  }
+  c.restore()
+  for(const y of [-22,22])line('M-14 '+y+' h28','#eac78e',.75)
+  line('M-6 -27 L0 -31 L7 -27 L0 -27 Z','#e8bf77',1.4)
+}
+function cards(){
+ const positions=[[314,391,363,-.25,.7,.86,5,.7],[421,464,421,.15,.78,1,1,.96],[303,504,474,-.18,.98,.85,0,.7],[280,560,520,.16,1,1,2,1],[434,592,541,.10,1,1,4,1],[267,621,588,-.13,.91,.86,3,.69],[255,696,647,.15,1.02,1.07,0,1],[353,707,665,-.1,1.07,.87,1,.67],[240,731,685,-.15,.94,.79,2,.57],[522,719,669,.04,.6,.98,5,.92],[525,846,803,.11,.91,1.12,3,1]]
+ for(const [x,y,yt,a,sx,sy,k,alpha] of positions){
+   c.save();c.globalAlpha=alpha
+   const ax=x+30*Math.sin(a)*sy
+   line('M'+ax+' '+yt+'L'+ax+' '+(y-29*sy),'#fce5aacc',1)
+   c.translate(x,y);c.rotate(a);c.scale(sx,sy);c.shadowColor='#160f25';c.shadowBlur=4;c.shadowOffsetY=2
+   fill(-23,-28,46,57,'#694834');c.shadowColor='transparent'
+   postcard(k);c.restore()
+ }
+}
+
+function note(){
+  halo(355,226,134,'245,235,186',.28,145)
+  halo(354,239,46,'255,250,201',.61)
+  c.save();c.shadowColor='#fff5b7';c.shadowBlur=15
+  const d='M365 228 L333 181 Q333 176 340 176 Q358 176 379 165 Q374 184 351 196 L375 233 C390 264 338 278 329 251 C320 226 354 217 365 228Z'
+  line(d,'#ffffd3d8',1,'#fcffc2');c.restore()
+  const a=new Path2D(d)
+  for(let i=0;i<14000;i++){
+    const x=mix(320,383),y=mix(163,270)
+    if(c.isPointInPath(a,x,y))dot(x,y,rnd()*1.3,i%2?'#fffef5b5':'#dfd58a57')
+    else if(i%89===0)dot(x,y,.87,'#fff8bb8f')
+  }
+  glint(374,168,69,'255,255,203',-.14);glint(332,239,46,'252,253,204',-.04)
+}
+function flakes(){
+  const spots=[[53,406,12,1.3,.54],[615,368,11,2.3,.53],[148,31,14,3,.38],[42,797,11,2,.41],[612,449,19,5,.25],[161,613,24,6,.29],[669,880,27,10,.23],[247,562,18,5,.24],[11,188,9,3,.32],[531,852,15,3,.27],[135,561,8,3,.28]]
+  for(const [x,y,r,b,p] of spots){
+    c.save();c.translate(x,y);c.rotate(mix(-.7,.7));c.scale(1,.69);c.filter='blur('+b+'px)';c.globalAlpha=p;snow(r,'white');c.restore()
+  }
+  for(let i=0;i<45;i++){const x=rnd()*W,y=rnd()*905;halo(x,y,mix(4,16),'225,223,253',rnd()*.32)}
+}
+// 仅保留界面层级和位置。标题、说明、时间和图标为演示内容。
+function info(){
+  const g=c.createLinearGradient(0,862,0,963);g.addColorStop(0,'#0b0c1600');g.addColorStop(1,'#0b0c16')
+  fill(0,862,706,161,g)
+  fill(0,1022,706,514,'#0b0c16')
+  text('雪 落 在 今 夜',52,980,44,'#eff2ff',620)
+  text('冬日特辑',54,1043,26,'#b4b7c7')
+  for(const [x,w,name] of [[188,100,'纯视觉'],[298,61,'HQ'],[369,75,'立体声']]){
+    fill(x,1016,w,32,'#ffffff12',6);text(name,x+w/2,1038,16,'#c9cbd8',400,'system-ui','center')
+  }
+  text('冬季封面设计练习',54,1116,26,'#e1e6f8')
+  line('M624 984 C586 957 598 928 624 948 C648 923 664 952 624 984Z','#a9adbe',2.3)
+  const soft='#ccd1e5cf'
+  line('M64 138 L81 152 L98 138 M618 152Q620 166 633 162Q649 160 644 144M629 129H643V142 M643 129L625 147 M537 159V132H563L571 142V159Z',soft,2.6)
+  for(const x of [334,371])dot(x,145,3.5,'#dddeeb61')
+  fill(344,141,18,7,soft,4)
+}
+function controls(){
+  const soft='#989db2',pale='#e5edff'
+  line('M81 1198A14 14 0 1 0 81.1 1198M90 1223L100 1234 M200 1206V1220M209 1199V1227M218 1208V1218M228 1200V1226 M354 1200V1220M344 1211L354 1221L365 1211 M338 1223V1229H370V1223 M473 1202H503V1222H485L476 1230V1222H473Z',soft,2.2)
+  for(const y of [1203,1214,1225])dot(624,y,3,soft)
+  fill(54,1294,598,3,'#555868',2);fill(54,1294,175,3,pale,2);dot(229,1295,7.4,pale)
+  text('00:35',54,1330,18,'#c5cadd',500);text('02:00',604,1330,18,'#c5cadd',500)
+  dot(353,1398,60,pale);fill(335,1377,11,42,'#0b0c16',3);fill(357,1377,11,42,'#0b0c16',3)
+  for(let d of [1,-1]){
+    c.save();c.translate(353,1397);c.scale(d,1)
+    line('M139 -15L164 0L139 15Z',pale,1.8,pale);line('M165 -15V15',pale,4.6);c.restore()
+  }
+  line('M613 1386H644M613 1397H644M613 1408H632 M642 1404V1414 M637 1409H647M85 1382A16 16 0 0 0 69 1404 M76 1387L86 1382L80 1376M77 1412A16 16 0 0 0 95 1391M84 1406L76 1412L82 1418',soft,2.4)
+}
+const layers=[
+ ['夜色与底光','深色让弱光看得见。树底一圈扁光给出落点。',night,[0,0,706,921]],
+ ['远景星雪','细、暗、密的点留在远处。对比第八层更模糊的雪。',sky,[0,0,706,913]],
+ ['蓝色粒子树','十层松枝从上向下变宽。把亮点缩小看，先读到三角形。',tree,[88,267,530,617]],
+ ['悬挂卡片','小块暖色打断大片蓝色。越窄、越暗的卡片越像转到了背面。',cards,[214,333,341,552]],
+ ['环绕灯带','跟着亮线看。近段又亮又实，背面的线在树身中间淡出。',ribbon,[130,270,470,558]],
+ ['星星与吊饰','雪花、圆球和五角星沿灯带反复出现，长短不一的细线把它们挂住。',pendants,[120,309,472,559]],
+ ['树顶音符','淡黄色音符占据星星的位置，交代音乐主题。亮度集中在树顶。',note,[263,104,183,194]],
+ ['近景飘雪','较大的模糊雪花放在边缘，留下中间的灯带和下方文字。',flakes,[0,0,706,932]],
+ ['标题与信息','从这里开始，亮点退场。大标题、小标签和一行说明分三级阅读。',info,[30,907,646,235]],
+ ['进度与主操作','进度与暂停都有稳定位置，最大的亮圆保留给主操作。此处只画结构。',controls,[30,1176,646,303]]
+]
+const paints=layers.map(([, ,draw],i)=>{
+  seed=8710+i;const a=sheet();c=a.getContext('2d',{willReadFrequently:true});draw();return a
+})
+function compose(ids=layers.map((_,i)=>i)){
+ const out=sheet(),ctx=out.getContext('2d')
+ for(const i of ids)ctx.drawImage(paints[i],0,0)
+ return out
+}
+
+
+const el=id=>document.getElementById(id)
+const all=layers.map((_,i)=>i), visible=new Set(all)
+let selected=4,showBounds=false
+const update=(i,message)=>{
+  selected=i
+  const ctx=el('main').getContext('2d')
+  ctx.clearRect(0,0,W,H)
+  const chosen=all.filter(v=>visible.has(v))
+  for(const k of chosen)ctx.drawImage(paints[k],0,0)
+  el('count').textContent=chosen.length+' / '+layers.length
+  el('note').textContent=message||layers[i][1]
+  el('cap').textContent=chosen.length===10?'分层重绘':(chosen.length===1?layers[chosen[0]][0]:'当前组合')+' · '+chosen.length+' 层'
+  document.querySelectorAll('.row').forEach((row,k)=>{
+    row.querySelector('input').checked=visible.has(k);row.classList.toggle('selected',k===i)
+  })
+  const [x,y,w,h]=layers[i][3]
+  document.querySelectorAll('.mark').forEach(b=>Object.assign(b.style,{
+    display:showBounds?'block':'none',left:x/W*100+'%',top:y/H*100+'%',width:w/W*100+'%',height:h/H*100+'%'
+  }))
+  el('without').textContent=visible.has(4)?'去掉灯带':'添加灯带'
+  el('save').disabled=chosen.length===0
+}
+function step(i){
+  visible.clear();for(const k of all)if(k<=i)visible.add(k);update(i)
+}
+for(const [i,[name]] of layers.entries()){
+  const row=document.createElement('div');row.className='row'
+  row.innerHTML=`<label><input type="checkbox"><span class="num">${String(i+1).padStart(2,'0')}</span>${name}</label><button aria-label="单看${name}">单看</button><button aria-label="叠到${name}">叠到此层</button>`
+  row.querySelector('input').onchange=e=>{if(e.target.checked)visible.add(i);else visible.delete(i);update(i)}
+  row.querySelector('button').onclick=()=>{visible.clear();visible.add(i);update(i)}
+  row.lastElementChild.onclick=()=>step(i);el('rows').append(row)
+}
+const first='先点「去掉灯带」。看树身变平了吗？再把亮线加回来，沿着它找出前后遮挡。'
+el('reset').onclick=()=>{all.forEach(k=>visible.add(k));showBounds=false;el('guide').setAttribute('aria-pressed','false');el('guide').textContent='标出位置';update(4,first)}
+el('less').onclick=()=>step(Math.max(0,Math.max(0,...visible)-1))
+el('more').onclick=()=>step(Math.min(9,Math.max(-1,...visible)+1))
+el('guide').onclick=()=>{showBounds=!showBounds;el('guide').setAttribute('aria-pressed',String(showBounds));el('guide').textContent=showBounds?'隐藏位置':'标出位置';update(selected)}
+el('without').onclick=()=>{if(visible.has(4))visible.delete(4);else visible.add(4); update(4,visible.has(4)?layers[4][1]:'树的轮廓还在，贯穿上下的路线消失了。点「添加灯带」比较。')}
+el('save').onclick=()=>{
+  const file=document.createElement('a')
+  file.download=(visible.size===1?layers[[...visible][0]][0]:'图层组合')+'.png'
+  file.href=(visible.size===1?paints[[...visible][0]]:el('main')).toDataURL();file.click()
+}
+update(4,first)
+</script></body></html>

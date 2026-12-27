@@ -12,6 +12,11 @@
         "preview": "01-页面模板/个人作品集/个人作品集.webp",
         "html": "01-页面模板/个人作品集/个人作品集.html"
       }
+    ],
+    "topics": [
+      "任务与流程",
+      "信息架构",
+      "布局与屏幕适配"
     ]
   },
   {
@@ -27,6 +32,11 @@
         "preview": "01-页面模板/产品落地页/产品落地页.webp",
         "html": "01-页面模板/产品落地页/产品落地页.html"
       }
+    ],
+    "topics": [
+      "任务与流程",
+      "信息架构",
+      "复用与交付"
     ]
   },
   {
@@ -42,6 +52,11 @@
         "preview": "01-页面模板/数据工作台/数据工作台.webp",
         "html": "01-页面模板/数据工作台/数据工作台.html"
       }
+    ],
+    "topics": [
+      "任务与流程",
+      "信息架构",
+      "可用性与无障碍"
     ]
   },
   {
@@ -67,6 +82,11 @@
         "preview": "02-页面区块/导航与首屏/顶部导航/03-索引.webp",
         "html": "02-页面区块/导航与首屏/顶部导航/03-索引.html"
       }
+    ],
+    "topics": [
+      "信息架构",
+      "布局与屏幕适配",
+      "可用性与无障碍"
     ]
   },
   {
@@ -92,6 +112,10 @@
         "preview": "02-页面区块/导航与首屏/首屏介绍/03-图像在左.webp",
         "html": "02-页面区块/导航与首屏/首屏介绍/03-图像在左.html"
       }
+    ],
+    "topics": [
+      "信息架构",
+      "视觉层级"
     ]
   },
   {
@@ -117,6 +141,11 @@
         "preview": "02-页面区块/作品与介绍/作品展示/03-单列.webp",
         "html": "02-页面区块/作品与介绍/作品展示/03-单列.html"
       }
+    ],
+    "topics": [
+      "布局与屏幕适配",
+      "视觉层级",
+      "可用性与无障碍"
     ]
   },
   {
@@ -142,6 +171,10 @@
         "preview": "02-页面区块/作品与介绍/关于介绍/03-引言.webp",
         "html": "02-页面区块/作品与介绍/关于介绍/03-引言.html"
       }
+    ],
+    "topics": [
+      "信息架构",
+      "视觉层级"
     ]
   },
   {
@@ -167,6 +200,10 @@
         "preview": "02-页面区块/产品与方案/核心功能/03-重点突出.webp",
         "html": "02-页面区块/产品与方案/核心功能/03-重点突出.html"
       }
+    ],
+    "topics": [
+      "信息架构",
+      "视觉层级"
     ]
   },
   {
@@ -192,6 +229,11 @@
         "preview": "02-页面区块/产品与方案/方案选择/03-重点突出.webp",
         "html": "02-页面区块/产品与方案/方案选择/03-重点突出.html"
       }
+    ],
+    "topics": [
+      "布局与屏幕适配",
+      "组件选择",
+      "状态与文案"
     ]
   },
   {
@@ -217,6 +259,11 @@
         "preview": "02-页面区块/产品与方案/常见问题/03-全展开.webp",
         "html": "02-页面区块/产品与方案/常见问题/03-全展开.html"
       }
+    ],
+    "topics": [
+      "信息架构",
+      "组件选择",
+      "可用性与无障碍"
     ]
   },
   {
@@ -242,6 +289,11 @@
         "preview": "02-页面区块/数据与设置/关键指标/03-突出首项.webp",
         "html": "02-页面区块/数据与设置/关键指标/03-突出首项.html"
       }
+    ],
+    "topics": [
+      "信息架构",
+      "视觉层级",
+      "复用与交付"
     ]
   },
   {
@@ -267,6 +319,12 @@
         "preview": "02-页面区块/数据与设置/搜索列表/03-编号.webp",
         "html": "02-页面区块/数据与设置/搜索列表/03-编号.html"
       }
+    ],
+    "topics": [
+      "任务与流程",
+      "状态与文案",
+      "可用性与无障碍",
+      "复用与交付"
     ]
   },
   {
@@ -292,6 +350,11 @@
         "preview": "02-页面区块/数据与设置/偏好设置/03-分组.webp",
         "html": "02-页面区块/数据与设置/偏好设置/03-分组.html"
       }
+    ],
+    "topics": [
+      "组件选择",
+      "状态与文案",
+      "可用性与无障碍"
     ]
   },
   {
@@ -317,6 +380,11 @@
         "preview": "02-页面区块/联系与沟通/联系入口/03-起草邮件.webp",
         "html": "02-页面区块/联系与沟通/联系入口/03-起草邮件.html"
       }
+    ],
+    "topics": [
+      "任务与流程",
+      "组件选择",
+      "状态与文案"
     ]
   },
   {
@@ -336,7 +404,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 23 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-23.md"
-    }
+    },
+    "topics": [
+      "视觉层级",
+      "组件选择",
+      "动效与情境"
+    ]
   },
   {
     "id": "compare",
@@ -355,7 +428,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 7 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-07.md"
-    }
+    },
+    "topics": [
+      "视觉层级",
+      "组件选择",
+      "可用性与无障碍"
+    ]
   },
   {
     "id": "facet",
@@ -374,7 +452,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 6 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-06.md"
-    }
+    },
+    "topics": [
+      "信息架构",
+      "组件选择",
+      "状态与文案"
+    ]
   },
   {
     "id": "period",
@@ -393,7 +476,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 18 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-18.md"
-    }
+    },
+    "topics": [
+      "视觉层级",
+      "组件选择",
+      "状态与文案"
+    ]
   },
   {
     "id": "mode",
@@ -412,7 +500,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 26 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-26.md"
-    }
+    },
+    "topics": [
+      "视觉层级",
+      "组件选择",
+      "可用性与无障碍"
+    ]
   },
   {
     "id": "quantity",
@@ -431,7 +524,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 38 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-38.md"
-    }
+    },
+    "topics": [
+      "组件选择",
+      "状态与文案",
+      "可用性与无障碍"
+    ]
   },
   {
     "id": "dimmer",
@@ -450,7 +548,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 33 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-33.md"
-    }
+    },
+    "topics": [
+      "视觉层级",
+      "组件选择",
+      "可用性与无障碍"
+    ]
   },
   {
     "id": "magnet",
@@ -469,7 +572,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 1 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-01.md"
-    }
+    },
+    "topics": [
+      "组件选择",
+      "动效与情境",
+      "可用性与无障碍"
+    ]
   },
   {
     "id": "bookmark",
@@ -488,7 +596,11 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 35 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-35.md"
-    }
+    },
+    "topics": [
+      "组件选择",
+      "状态与文案"
+    ]
   },
   {
     "id": "undo",
@@ -507,7 +619,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 8 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-08.md"
-    }
+    },
+    "topics": [
+      "组件选择",
+      "状态与文案",
+      "可用性与无障碍"
+    ]
   },
   {
     "id": "commit",
@@ -526,7 +643,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 30 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-30.md"
-    }
+    },
+    "topics": [
+      "组件选择",
+      "状态与文案",
+      "复用与交付"
+    ]
   },
   {
     "id": "checklist",
@@ -545,7 +667,12 @@
     "source": {
       "label": "夏夏的AI灵感 · 第 27 期",
       "url": "https://github.com/xiaxia-motion/xiaxia-motion-library/blob/a590b582de05919e67b2dfc776f3226585b7d307/notes/note-27.md"
-    }
+    },
+    "topics": [
+      "组件选择",
+      "状态与文案",
+      "动效与情境"
+    ]
   },
   {
     "id": "winter",
@@ -561,16 +688,18 @@
         "html": "04-情境体验/节日彩蛋/冬夜星轨/冬夜星轨.html"
       }
     ],
-    "study": "04-情境体验/节日彩蛋/冬夜星轨/设计拆解.md",
+    "study": "06-案例拆解/QQ音乐圣诞播放页/README.md",
     "keywords": [
-      "圣诞",
-      "QQ音乐",
-      "播放页",
-      "彩蛋",
-      "飘雪",
-      "节日",
+      "轨道",
+      "色温",
       "封面",
-      "动效"
+      "动效",
+      "变体"
+    ],
+    "topics": [
+      "视觉层级",
+      "动效与情境",
+      "可用性与无障碍"
     ]
   }
 ]
